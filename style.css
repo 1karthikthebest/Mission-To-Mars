@@ -1,0 +1,661 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap');
+
+:root{
+    --bg:#090b14;
+    --panel:#141927;
+    --text:#f4eee7;
+    --muted:#a4a5b3;
+    --line:#ffffff20;
+    --orange:#e77c58;
+    --green:#8bd6a4;
+    --blue:#78c9ff;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+    margin:0;
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+        radial-gradient(ellipse at 80% 10%,#432c402b,transparent 35%),
+        radial-gradient(ellipse at 10% 80%,#30496f29,transparent 35%),
+        linear-gradient(145deg,#090b14,#101728 55%,#100d17);
+    color:var(--text);
+    font-family:'Manrope',Arial,sans-serif;
+}
+
+/* Background */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    opacity:.6;
+    background-image:
+        radial-gradient(1px 1px at 10% 20%,white 99%,transparent),
+        radial-gradient(1px 1px at 70% 40%,white 99%,transparent),
+        radial-gradient(2px 2px at 40% 80%,white 99%,transparent),
+        radial-gradient(1px 1px at 90% 70%,#ffb58c 99%,transparent);
+    background-size:260px 230px,310px 270px,390px 330px,440px 360px;
+    animation:stars 80s linear infinite;
+}
+
+/* Header */
+
+header{
+    min-height:68px;
+    padding:0 6vw;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:relative;
+    z-index:10;
+    background:#090b14d9;
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(18px);
+}
+
+header h2{
+    font-family:'DM Mono',monospace;
+    font-size:19px;
+    letter-spacing:2px;
+}
+
+header p{
+    color:var(--green);
+    font:10px 'DM Mono',monospace;
+    letter-spacing:1.5px;
+}
+
+header p::before{
+    content:"";
+    display:inline-block;
+    width:7px;
+    height:7px;
+    margin-right:9px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 12px var(--green);
+    animation:pulse 2s infinite;
+}
+
+/* Main sections */
+
+main{
+    min-height:calc(100vh - 140px);
+}
+
+.screen{
+    min-height:calc(100vh - 140px);
+    padding:85px 7vw 120px;
+    animation:appear .6s ease;
+}
+
+.screen[hidden]{
+    display:none !important;
+}
+
+.screen:not([hidden]){
+    display:block;
+}
+
+#launch{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+}
+
+#launch::before{
+    content:"";
+    position:absolute;
+    z-index:-1;
+    right:-8%;
+    bottom:-55%;
+    width:min(65vw,760px);
+    aspect-ratio:1;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 25%,#f0aa80,#a34c46 25%,#3a263d 58%,#121827 78%);
+    box-shadow:0 -15px 120px #db725866;
+    animation:planet 7s infinite alternate;
+}
+
+#launch::after{
+    content:"✦";
+    position:absolute;
+    right:25%;
+    top:20%;
+    font-size:65px;
+    color:var(--orange);
+    text-shadow:0 0 35px var(--orange);
+    animation:float 4s infinite;
+}
+
+/* Typography */
+
+h1,h2,h3{
+    text-wrap:balance;
+}
+
+h1{
+    font-size:clamp(62px,10vw,115px);
+    line-height:.95;
+    letter-spacing:-5px;
+    margin:20px 0;
+    font-weight:800;
+}
+
+h2{
+    font-size:clamp(36px,5vw,62px);
+    letter-spacing:-2px;
+    margin:0 0 15px;
+}
+
+h3{
+    font-size:19px;
+}
+
+p{
+    line-height:1.8;
+}
+
+section>p:first-child{
+    color:var(--orange);
+    font:10px 'DM Mono',monospace;
+    letter-spacing:2px;
+}
+
+section>p:not(:first-child){
+    color:#c1bdc0;
+}
+
+#launch h1::after{
+    content:"MISSION CONTROL / MARS-01";
+    display:block;
+    margin-top:25px;
+    color:var(--muted);
+    font:10px 'DM Mono',monospace;
+    letter-spacing:2px;
+}
+
+#countdown{
+    color:var(--green);
+    font:11px 'DM Mono',monospace;
+    letter-spacing:2px;
+}
+
+/* Buttons */
+
+button{
+    padding:14px 20px;
+    margin:7px 5px 7px 0;
+    border:1px solid var(--line);
+    border-radius:4px;
+    background:#ffffff09;
+    color:var(--text);
+    font:600 11px 'DM Mono',monospace;
+    cursor:pointer;
+    transition:.25s;
+}
+
+button:hover:not(:disabled){
+    transform:translateY(-3px);
+    border-color:var(--orange);
+    background:#e77c5818;
+    box-shadow:0 8px 25px #e77c5825;
+}
+
+button:active:not(:disabled){
+    transform:scale(.97);
+}
+
+button:disabled{
+    opacity:.35;
+    cursor:not-allowed;
+}
+
+button:focus-visible{
+    outline:2px solid var(--blue);
+    outline-offset:3px;
+}
+
+#launchBtn,
+#survivalNext,
+#roverNext,
+#reportNext,
+[data-next]{
+    background:linear-gradient(110deg,#f18b65,#d85d4b);
+    color:#170e0c;
+    border-color:var(--orange);
+    font-weight:800;
+}
+
+#launchBtn:hover:not(:disabled),
+#survivalNext:hover:not(:disabled),
+#roverNext:hover:not(:disabled),
+#reportNext:hover:not(:disabled),
+[data-next]:hover:not(:disabled){
+    background:linear-gradient(110deg,#ffad7c,#df694f);
+    color:white;
+}
+
+/* Journey */
+
+#journey{
+    text-align:center;
+}
+
+#journey pre{
+    min-height:280px;
+    display:grid;
+    place-items:center;
+    margin:40px auto;
+    overflow:auto;
+    border:1px solid var(--line);
+    border-radius:7px;
+    background:radial-gradient(ellipse,#252742,transparent 70%);
+    color:var(--blue);
+    font:clamp(13px,2vw,24px) 'DM Mono',monospace;
+    text-shadow:0 0 25px #78c9ff80;
+}
+
+#journey h3{
+    color:var(--orange);
+    font:11px 'DM Mono',monospace;
+    letter-spacing:2px;
+}
+
+#journey b{
+    display:inline-block;
+    margin-bottom:20px;
+    font:20px 'DM Mono',monospace;
+}
+
+/* Landing */
+
+#landing{
+    text-align:center;
+}
+
+.site{
+    display:block;
+    width:min(100%,760px);
+    margin:15px auto;
+    padding:22px;
+    text-align:left;
+    background:linear-gradient(120deg,#192237,#101726);
+    border:1px solid var(--line);
+    font:700 15px 'Manrope',sans-serif;
+}
+
+.site::before{
+    content:"◉ LANDING ZONE / ";
+    color:var(--orange);
+    font:9px 'DM Mono',monospace;
+}
+
+.site.selected{
+    border-color:var(--orange);
+    box-shadow:0 0 25px #e77c5830;
+}
+
+#siteMsg{
+    color:var(--green);
+    font:12px 'DM Mono',monospace;
+}
+
+/* Survival */
+
+#survival{
+    max-width:1100px;
+    margin:auto;
+}
+
+#survival h3{
+    color:var(--orange);
+    font:12px 'DM Mono',monospace;
+    letter-spacing:2px;
+    margin-top:35px;
+}
+
+#survival>p:not(:first-child){
+    padding:13px 18px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    background:#ffffff08;
+    font-size:12px;
+}
+
+#survival>p b{
+    float:right;
+    color:var(--green);
+    font:14px 'DM Mono',monospace;
+}
+
+#survival [data-plan]{
+    display:block;
+    width:min(100%,760px);
+    text-align:left;
+}
+
+#planMsg{
+    color:var(--green);
+}
+
+/* Rover */
+
+#rover{
+    max-width:1100px;
+    margin:auto;
+}
+
+#rover pre{
+    min-height:220px;
+    display:grid;
+    place-items:center;
+    margin:35px 0;
+    border:1px solid var(--line);
+    border-radius:7px;
+    background:
+        radial-gradient(circle at 75% 20%,#ffba8280,transparent 15%),
+        linear-gradient(150deg,#292d40,#a15e49 60%,#633a34);
+    color:white;
+    font-size:23px;
+    text-shadow:0 5px 15px #000;
+    box-shadow:0 20px 60px #0007;
+}
+
+#sampleTitle{
+    color:var(--orange);
+}
+
+#sampleDesc{
+    color:var(--muted);
+    font-size:13px;
+}
+
+#sampleQuestion{
+    margin-top:25px;
+    color:var(--blue);
+    font-weight:700;
+}
+
+.answer{
+    display:block;
+    width:100%;
+    text-align:left;
+    line-height:1.7;
+}
+
+#sampleCount{
+    display:block;
+    margin:20px 0;
+    color:var(--green);
+    font:11px 'DM Mono',monospace;
+    letter-spacing:2px;
+}
+
+/* Dust storm */
+
+#storm{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    background:linear-gradient(145deg,#28283a,#a45d46 70%,#583633);
+}
+
+#storm::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    opacity:.5;
+    background:repeating-linear-gradient(165deg,transparent 0 28px,#f2b07c22 30px 36px,transparent 38px 75px);
+    animation:dust 2s linear infinite;
+}
+
+#storm h2::after{
+    content:"⚠ PRIORITY ALERT";
+    display:block;
+    margin-top:20px;
+    color:#ffbb83;
+    font:11px 'DM Mono',monospace;
+    letter-spacing:2px;
+}
+
+#storm [data-storm]{
+    display:block;
+    width:min(100%,650px);
+    text-align:left;
+    background:#0b0d17bb;
+}
+
+#stormMsg{
+    color:#ffe1c5;
+}
+
+/* Mission report */
+
+#report{
+    max-width:1100px;
+    margin:auto;
+}
+
+#report h3{
+    margin-top:35px;
+    color:var(--orange);
+    font:12px 'DM Mono',monospace;
+    letter-spacing:2px;
+}
+
+#report>p:not(:first-child){
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:1px;
+}
+
+#report>b{
+    display:block;
+    margin:8px 0 24px;
+    padding:17px;
+    border:1px solid var(--line);
+    border-left:3px solid var(--orange);
+    border-radius:4px;
+    background:#ffffff08;
+    font:14px 'DM Mono',monospace;
+}
+
+#report hr{
+    margin:35px 0;
+    border:0;
+    border-top:1px solid var(--line);
+}
+
+/* Navigation */
+
+.chapters{
+    position:sticky;
+    bottom:0;
+    z-index:30;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:5px;
+    padding:14px 10px;
+    background:#090b14ed;
+    border-top:1px solid var(--line);
+    backdrop-filter:blur(18px);
+}
+
+.chapters button{
+    margin:0;
+    padding:10px 12px;
+    border-color:transparent;
+    background:transparent;
+    color:#85899a;
+    font-size:9px;
+}
+
+.chapters button.active{
+    color:var(--orange);
+    border-color:#e77c5855;
+    background:#e77c5815;
+}
+
+/* Animations */
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes stars{
+    to{background-position:1000px 700px}
+}
+
+@keyframes pulse{
+    50%{opacity:.4}
+}
+
+@keyframes float{
+    50%{transform:translateY(-15px) rotate(15deg)}
+}
+
+@keyframes planet{
+    to{box-shadow:0 -20px 150px #db725888}
+}
+
+@keyframes dust{
+    to{background-position:120px 0}
+}
+
+/* Responsive */
+
+@media(max-width:760px){
+
+    header{
+        padding:0 5%;
+    }
+
+    header p{
+        font-size:8px;
+    }
+
+    .screen{
+        padding:60px 5% 110px;
+    }
+
+    h1{
+        font-size:clamp(48px,12vw,80px);
+        letter-spacing:-3px;
+    }
+
+    h2{
+        font-size:clamp(30px,7vw,48px);
+    }
+
+    #launch::before{
+        width:110vw;
+        right:-55%;
+        bottom:-35%;
+    }
+
+    #journey pre{
+        min-height:200px;
+        font-size:13px;
+    }
+
+    .chapters{
+        gap:2px;
+        padding:9px 3px;
+    }
+
+    .chapters button{
+        padding:8px 5px;
+        font-size:8px;
+    }
+
+    #rover pre{
+        min-height:180px;
+    }
+}
+
+@media(max-width:420px){
+
+    header{
+        padding:0 16px;
+    }
+
+    header p{
+        font-size:7px;
+    }
+
+    .screen{
+        padding:50px 16px 100px;
+    }
+
+    h1{
+        font-size:48px;
+    }
+
+    button{
+        padding:12px;
+        font-size:10px;
+    }
+
+    .chapters button{
+        padding:7px 3px;
+        font-size:7px;
+    }
+}
+
+/* Reduced motion */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+        animation:none !important;
+        transition:none !important;
+        scroll-behavior:auto !important;
+    }
+
+}
+
+/* Print */
+
+@media print{
+
+    body{
+        background:white;
+        color:black;
+    }
+
+    header,.chapters,button{
+        display:none !important;
+    }
+
+    .screen{
+        display:none !important;
+    }
+
+    #report{
+        display:block !important;
+        padding:20px;
+    }
+
+    #report>b{
+        color:black;
+        background:white;
+        border:1px solid #aaa;
+    }
+
+}

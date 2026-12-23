@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>MISSION TO MARS — MARS-01</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>MARS/01</h2>
+    <p>MISSION CONTROL / EARTH</p>
+</header>
+
+<main>
+
+<!-- CHAPTER 01: LAUNCH -->
+<section id="launch" class="screen active">
+    <p>HUMANITY'S NEXT FRONTIER</p>
+    <h1>MISSION<br>TO MARS</h1>
+    <p>One planet. One mission. A new beginning.</p>
+
+    <button type="button" id="launchBtn">INITIATE LAUNCH →</button>
+    <p id="countdown">COMMANDER AUTHORIZATION REQUIRED</p>
+
+    <hr>
+    <p>01 — THE LAUNCH | PROJECT MARS-01</p>
+</section>
+
+<!-- CHAPTER 02: JOURNEY -->
+<section id="journey" class="screen">
+    <p>CHAPTER 02 / TRANSIT</p>
+    <h2>Beyond Earth.</h2>
+    <p>Earth is behind us. Mars is the destination.</p>
+
+    <pre>
+       EARTH                 MARS
+         🌍  ───── 🚀 ─────  🔴
+    </pre>
+
+    <h3>MISSION STATISTICS</h3>
+
+    <p>MISSION ELAPSED</p>
+    <b id="elapsed">00:00</b>
+
+    <p>SIMULATED DISTANCE</p>
+    <b id="distance">1,250 km</b>
+
+    <p>SHIP STATUS: NOMINAL</p>
+
+    <button type="button" data-next="landing">
+        APPROACH MARS →
+    </button>
+</section>
+
+<!-- CHAPTER 03: LANDING -->
+<section id="landing" class="screen">
+    <p>CHAPTER 03 / TOUCHDOWN</p>
+    <h2>Choose your landing site.</h2>
+    <p>Each region offers different scientific opportunities.</p>
+
+    <h3>SELECT LANDING SITE</h3>
+
+    <button type="button" class="site selected"
+        data-site="Jezero Crater">
+        Jezero Crater
+    </button>
+
+    <p>Ancient river-delta terrain. A target for studying past water and habitability.</p>
+
+    <button type="button" class="site"
+        data-site="Gale Crater">
+        Gale Crater
+    </button>
+
+    <p>Layered rocks preserve clues about changing ancient environments.</p>
+
+    <button type="button" class="site"
+        data-site="Elysium Planitia">
+        Elysium Planitia
+    </button>
+
+    <p>A broad plain with relatively smooth areas and volcanic features.</p>
+
+    <p id="siteMsg">Selected: Jezero Crater</p>
+
+    <button type="button" data-next="survival">
+        CONFIRM LANDING →
+    </button>
+</section>
+
+<!-- CHAPTER 04: SURVIVAL -->
+<section id="survival" class="screen">
+    <p>CHAPTER 04 / HABITAT SYSTEMS</p>
+    <h2>Make it habitable.</h2>
+    <p>Choose how the crew should manage limited mission supplies.</p>
+
+    <h3>MISSION RESOURCES — SIMULATION</h3>
+
+    <p>OXYGEN: <b id="oVal">78%</b></p>
+    <p>WATER: <b id="wVal">65%</b></p>
+    <p>ENERGY: <b id="eVal">82%</b></p>
+
+    <p>Gameplay values only; not real spacecraft specifications.</p>
+
+    <h3>OPERATIONS DECISION</h3>
+    <p>A dust front is reducing sunlight.</p>
+
+    <button type="button" data-plan="conserve">
+        01 — Pause non-essential experiments and reduce rover activity.
+    </button>
+
+    <button type="button" data-plan="normal">
+        02 — Continue normal operations and use more reserves.
+    </button>
+
+    <p id="planMsg">Choose an operations plan.</p>
+
+    <button type="button" id="survivalNext" disabled>
+        CONTINUE TO ROVER →
+    </button>
+</section>
+
+<!-- CHAPTER 05: SCIENCE -->
+<section id="rover" class="screen">
+    <p>CHAPTER 05 / SCIENCE OPERATIONS</p>
+    <h2>Read the rocks.</h2>
+    <p>Inspect three simulated samples. Interpret evidence carefully.</p>
+
+    <pre>
+       🔴 MARS SURFACE
+             🤖
+       ROVER CAM / SURFACE VIEW
+    </pre>
+
+    <h3 id="sampleTitle">
+        Sample A — Fine layered sediment
+    </h3>
+
+    <p id="sampleDesc">
+        Thin layers can form as particles settle over time.
+        Similar structures on Earth can form in bodies of water.
+    </p>
+
+    <p id="sampleQuestion">
+        What is the most careful interpretation?
+    </p>
+
+    <div id="answers">
+        <button type="button" class="option answer" data-ok="yes">
+            It may record an environment where sediments accumulated.
+        </button>
+
+        <button type="button" class="option answer" data-ok="no">
+            This proves that life existed on Mars.
+        </button>
+    </div>
+
+    <p id="sampleMsg">
+        Analyse the evidence without jumping beyond what it shows.
+    </p>
+
+    <p id="sampleCount">0 / 3 SAMPLES ANALYSED</p>
+
+    <button type="button" id="nextSample" disabled>
+        NEXT SAMPLE →
+    </button>
+
+    <button type="button" id="roverNext" disabled>
+        PREPARE FOR DUST STORM →
+    </button>
+</section>
+
+<!-- CHAPTER 06: STORM -->
+<section id="storm" class="screen">
+    <p>CHAPTER 06 / MISSION ALERT</p>
+    <h2>Dust storm detected.</h2>
+
+    <p>
+        A regional dust storm is approaching.
+        Dust can reduce sunlight reaching solar panels
+        and make surface operations harder.
+    </p>
+
+    <button type="button" data-storm="secure">
+        01 — Secure the habitat and pause outdoor activity.
+    </button>
+
+    <button type="button" data-storm="rover">
+        02 — Keep the rover outside to continue collecting samples.
+    </button>
+
+    <p id="stormMsg">Choose how to respond.</p>
+
+    <button type="button" id="reportNext" disabled>
+        VIEW MISSION RESULTS →
+    </button>
+</section>
+
+<!-- CHAPTER 07: REPORT -->
+<section id="report" class="screen">
+    <p>CHAPTER 07 / MISSION DEBRIEF</p>
+    <h2>Mission complete.</h2>
+
+    <p>
+        Your decisions have been recorded in the MARS-01 mission log.
+    </p>
+
+    <h3>MISSION REPORT</h3>
+
+    <p>LANDING SITE</p>
+    <b id="rSite">Jezero Crater</b>
+
+    <p>OPERATIONS PLAN</p>
+    <b id="rPlan">Power conservation</b>
+
+    <p>SAMPLES ANALYSED</p>
+    <b id="rSamples">0 / 3</b>
+
+    <p>STORM RESPONSE</p>
+    <b id="rStorm">Habitat secured</b>
+
+    <hr>
+
+    <h3>WHAT DID WE LEARN?</h3>
+
+    <p>
+        Mars preserves geological records of ancient environments.
+        Sedimentary layers can help scientists reconstruct the
+        planet's past, but a clue is not proof of past life.
+        Careful exploration, repeated measurements and context matter.
+    </p>
+
+    <button type="button" id="restart">
+        REPLAY MISSION ↻
+    </button>
+
+    <button type="button" id="print">
+        PRINT MISSION LOG
+    </button>
+
+    <p>INTERACTIVE LEARNING SIMULATION — NOT A REAL FLIGHT CONTROL SYSTEM</p>
+</section>
+
+</main>
+
+<!-- CHAPTER NAVIGATION -->
+<nav class="chapters">
+    <button type="button" class="active" data-ch="launch">01 Launch</button>
+    <button type="button" data-ch="journey">02 Journey</button>
+    <button type="button" data-ch="landing">03 Touchdown</button>
+    <button type="button" data-ch="survival">04 Survival</button>
+    <button type="button" data-ch="rover">05 Science</button>
+    <button type="button" data-ch="storm">06 Crisis</button>
+    <button type="button" data-ch="report">07 Debrief</button>
+</nav>
+
+<script src="script.js"></script>
+
+</body>
+</html>
